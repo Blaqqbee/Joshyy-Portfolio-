@@ -12,25 +12,40 @@ import {
   Mail,
   Menu,
   PenTool,
-  Play,
   Send,
   Sparkles,
   Wand2,
   X,
 } from 'lucide-react';
 import { ProjectArtwork, type ProjectArtId } from './components/ProjectArtwork';
-import { HeroFlightPath } from './components/HeroFlightPath';
 import { ContactModal } from './components/ContactModal';
 import { FloatingResumeDock, ResumeMascot } from './components/ResumeMascot';
 import { ResumeDossierModal } from './components/ResumeDossierModal';
 
 // ============================================================================
-// EASY-EDIT CONFIGURATION (Update portrait, resume link, or project thumbnails)
+// EASY-EDIT CONFIGURATION (Update portrait, resume link, or project copy)
 // ============================================================================
 const PROFILE_AVATAR_URL =
   '/assets/aistudio/file_00000000536881f49363674b3796fcf0_9687b147.png';
 const RESUME_URL =
   '/assets/aistudio/Tongzum_Joshua___Resume__1__7dd5a436.pdf';
+
+// Update titles, 1-line descriptions, or thumbnails for your two newest X pieces here:
+const NEW_PROJECT_1 = {
+  title: 'Cold-Traffic Motion Commercial',
+  description:
+    'High-retention video and motion piece built to hook skeptical viewers and make the product click fast.',
+  url: 'https://x.com/Ox_Joshyy/status/2130230117582373326',
+  thumbnailUrl: '',
+};
+
+const NEW_PROJECT_2 = {
+  title: 'Direct-Response Copy Campaign',
+  description:
+    'Conversion-focused campaign post exposing why past solutions failed and framing the product as the obvious answer.',
+  url: 'https://x.com/Ox_Joshyy/status/2129957122129408229',
+  thumbnailUrl: '',
+};
 
 type ProjectCategory = 'Thread + Video' | 'Video & Motion' | 'Written Threads';
 type FilterCategory = 'All' | ProjectCategory;
@@ -83,7 +98,7 @@ const PROJECTS: ProjectItem[] = [
     formatBadge: '✎ Technical Thread',
     roleTag: 'Content Strategy • Technical Writing',
     description:
-      'Long-form ecosystem thread breaking down Gno’s open-source on-chain code model — showing developers why composing from existing transparent code beats starting from zero.',
+      'Long-form ecosystem thread breaking down Gno’s open-source on-chain code model, showing developers why composing from existing transparent code beats starting from zero.',
     url: 'https://x.com/Tongzum_joshua/status/2095044992356016315',
     mediaKind: 'thread',
     thumbnailUrl: '',
@@ -140,6 +155,30 @@ const PROJECTS: ProjectItem[] = [
     mediaKind: 'video',
     thumbnailUrl: '',
   },
+  {
+    id: 'cold-traffic-video-motion',
+    artId: 'cold-video',
+    title: NEW_PROJECT_1.title,
+    categories: ['Video & Motion'],
+    formatBadge: '▶ Video / Motion',
+    roleTag: 'Video • Motion Graphics',
+    description: NEW_PROJECT_1.description,
+    url: NEW_PROJECT_1.url,
+    mediaKind: 'motion',
+    thumbnailUrl: NEW_PROJECT_1.thumbnailUrl,
+  },
+  {
+    id: 'cold-traffic-copy-campaign',
+    artId: 'copy-campaign',
+    title: NEW_PROJECT_2.title,
+    categories: ['Written Threads'],
+    formatBadge: '✎ Copy / Campaign',
+    roleTag: 'Copywriting • Campaign Strategy',
+    description: NEW_PROJECT_2.description,
+    url: NEW_PROJECT_2.url,
+    mediaKind: 'thread',
+    thumbnailUrl: NEW_PROJECT_2.thumbnailUrl,
+  },
 ];
 
 const EMAIL_ADDRESS = 'joshuatongzum@gmail.com';
@@ -165,6 +204,36 @@ const MARQUEE_ITEMS = [
   'GHOSTWRITING',
   'MOTION GRAPHICS',
   'AI VIDEO EXPLAINERS',
+];
+
+const COLD_TRAFFIC_STEPS = [
+  {
+    number: '01.',
+    title: '01. Expose Why Past Solutions Failed',
+    copy: 'Opening visual and copy hooks call out the broken promises buyers are tired of hearing, lowering their guard in the first three seconds.',
+    badgeClass:
+      'bg-gradient-to-b from-[#ff9666] to-[#FF6B2C] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_10px_20px_-6px_rgba(255,107,44,0.48)]',
+    glowClass: 'from-[#FF6B2C]/12 via-transparent to-transparent',
+    kicker: 'First 3 Seconds',
+  },
+  {
+    number: '02.',
+    title: '02. Confirm The Real Problem',
+    copy: 'Original copywriting validates what prospects already suspected was holding them back, building instant trust before pitching a single feature.',
+    badgeClass:
+      'bg-gradient-to-b from-[#6095ff] to-[#2563EB] text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.75),0_10px_20px_-6px_rgba(37,99,235,0.48)]',
+    glowClass: 'from-[#2563EB]/12 via-transparent to-transparent',
+    kicker: 'Instant Trust',
+  },
+  {
+    number: '03.',
+    title: '03. Make Your Product The Obvious Answer',
+    copy: 'Custom animation and motion graphics make your product mechanism click visually, turning skepticism into decisive action.',
+    badgeClass:
+      'bg-gradient-to-b from-[#cbf565] to-[#A3E635] text-[#111318] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.85),0_10px_20px_-6px_rgba(132,204,22,0.42)]',
+    glowClass: 'from-[#A3E635]/14 via-transparent to-transparent',
+    kicker: 'Visual Clarity',
+  },
 ];
 
 const CORE_PILLARS = [
@@ -229,7 +298,7 @@ const WORKFLOW_STEPS = [
 
 const CREATIVE_TAKES = [
   {
-    quote: "People don't skip ads — they skip boring first three seconds.",
+    quote: "People don't skip ads. They skip boring first three seconds.",
     tilt: '-rotate-[1.8deg]',
     bg: 'from-[#fff7ed]/95 via-white/85 to-[#ffedd5]/75',
     tag: 'Hook Discipline',
@@ -437,69 +506,43 @@ export default function App() {
 
         <main id="top">
           {/* ==============================================================
-              B. EDITORIAL HERO + GLOSSY FLIGHT PATH + PROOF STRIP
+              B. COMPACT EDITORIAL HERO
              ============================================================== */}
-          <section className="relative mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-16">
-            {/* Status Row */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              <div className="glossy-glass inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 text-xs font-semibold text-[#111318] sm:text-[13px]">
-                <span className="relative flex h-2.5 w-2.5 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]" />
-                </span>
-                <span>Available for freelance &amp; remote roles</span>
+          <section className="relative mx-auto max-w-6xl px-4 pb-10 pt-10 sm:px-6 sm:pb-14 sm:pt-16">
+            {/* Discipline Pill Badge */}
+            <div className="flex justify-center">
+              <div className="glossy-glass inline-flex items-center rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.14em] text-[#111318] sm:px-5 sm:py-2 sm:text-xs">
+                WRITING • ANIMATION • MOTION GRAPHICS
               </div>
-
-              <a
-                href={X_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="glossy-frosted-btn inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-medium text-[#111318]/80 hover:text-[#2563EB]"
-              >
-                <span>@Ox_Joshyy</span>
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
             </div>
 
-            {/* Large Editorial Serif Headline with Glossy Inline Icon Pills */}
+            {/* Main Positioning Headline */}
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-7 max-w-5xl text-center font-serif text-[2.45rem] leading-[1.12] tracking-[-0.02em] text-[#111318] [text-wrap:balance] sm:text-6xl md:text-[4.35rem] md:leading-[1.08]"
+              className="mx-auto mt-7 max-w-5xl text-center font-serif text-[2.7rem] leading-[1.06] tracking-[-0.025em] text-[#111318] [text-wrap:balance] sm:text-6xl md:text-[4.8rem] md:leading-[1.03]"
             >
-              I turn complex products into{' '}
-              <span className="glossy-pill-tangerine mx-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 align-middle font-sans text-sm font-bold tracking-normal text-white sm:px-4 sm:py-1.5 sm:text-base md:text-lg">
-                <Play className="h-3.5 w-3.5 fill-white text-white sm:h-4 sm:w-4" />
-                <span>Video</span>
+              Turn{' '}
+              <span className="font-sans font-extrabold tracking-[-0.035em] text-[#2563EB] drop-shadow-[0_2px_16px_rgba(37,99,235,0.2)]">
+                Skeptical Cold Traffic
               </span>{' '}
-              <span className="italic">scroll-stopping</span> ads,{' '}
-              <span className="glossy-pill-cobalt mx-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 align-middle font-sans text-sm font-bold tracking-normal text-white sm:px-4 sm:py-1.5 sm:text-base md:text-lg">
-                <span aria-hidden="true" className="text-sm sm:text-base">
-                  ✦
-                </span>
-                <span>Motion</span>
-              </span>{' '}
-              motion graphics &amp;{' '}
-              <span className="glossy-pill-lime mx-1 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 align-middle font-sans text-sm font-bold tracking-normal text-[#111318] sm:px-4 sm:py-1.5 sm:text-base md:text-lg">
-                <span aria-hidden="true" className="text-sm sm:text-base">
-                  ✎
-                </span>
-                <span>Copy</span>
-              </span>{' '}
-              human-written threads.
+              Into{' '}
+              <span className="italic font-semibold text-[#FF6B2C] underline decoration-[#A3E635] decoration-[4px] underline-offset-8">
+                Believers.
+              </span>
             </motion.h1>
 
-            {/* Sub-headline */}
+            {/* Conversion Subheadline */}
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-auto mt-6 max-w-2xl text-center text-base leading-relaxed text-[#111318]/75 sm:text-lg"
+              className="mx-auto mt-7 max-w-3xl text-center text-base leading-relaxed text-[#111318]/78 sm:text-lg md:text-[1.15rem]"
             >
-              I’m <strong className="font-bold text-[#111318]">Tongzum Joshua</strong> — content
-              strategist, ghostwriter, motion graphic designer, and AI product explainer creator
-              helping Web3 and fintech brands earn attention and convert.
+              I help brands win over cold audiences using writing, animation, and motion graphics
+              by exposing why past solutions failed, confirming what buyers already suspected was
+              the real problem, and making your product the obvious answer.
             </motion.p>
 
             {/* Hero CTA Row */}
@@ -507,48 +550,78 @@ export default function App() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+              className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
             >
               <a
                 href="#work"
-                className="glossy-dark-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-white whitespace-nowrap sm:px-7 sm:text-[15px]"
+                className="glossy-dark-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-white whitespace-nowrap sm:px-8 sm:text-[15px]"
               >
-                <span>See Selected Work</span>
+                <span>See The Work</span>
                 <ArrowDown className="h-4 w-4" />
               </a>
 
-              <button
-                type="button"
-                onClick={() => openContact('Project or Role Inquiry')}
-                className="glossy-frosted-btn inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold text-[#111318] whitespace-nowrap cursor-pointer sm:px-7 sm:text-[15px]"
+              <a
+                href="#contact"
+                className="glossy-frosted-btn inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-bold text-[#111318] whitespace-nowrap sm:px-8 sm:text-[15px]"
               >
-                <span>Let&apos;s Talk</span>
-              </button>
+                <span>Work With Me</span>
+                <ArrowRight className="h-4 w-4 text-[#2563EB]" />
+              </a>
             </motion.div>
+          </section>
 
-            {/* Signature Hero Flight Path */}
-            <HeroFlightPath />
+          {/* ==============================================================
+              B2. "HOW COLD TRAFFIC CONVERTS" (3-STEP METHOD SECTION)
+             ============================================================== */}
+          <section
+            id="method"
+            className="scroll-mt-24 mx-auto max-w-6xl px-4 pb-14 pt-4 sm:px-6 sm:pb-20 sm:pt-6"
+          >
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="font-mono text-xs font-semibold tracking-wider text-[#2563EB] uppercase">
+                The 3-Step Method
+              </p>
+              <h2 className="mt-2 font-serif text-4xl tracking-tight text-[#111318] [text-wrap:balance] sm:text-5xl">
+                How Cold Traffic Converts
+              </h2>
+            </div>
 
-            {/* 3-Point Credibility Proof Strip */}
-            <div className="glossy-glass mt-5 grid grid-cols-1 divide-y divide-[#111318]/10 rounded-3xl sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <div className="px-6 py-5 text-center sm:text-left">
-                <p className="text-sm font-bold text-[#111318]">Full-Stack Creative</p>
-                <p className="mt-1 font-mono text-xs text-[#111318]/65">
-                  Strategy → Copy → Motion
-                </p>
-              </div>
-              <div className="px-6 py-5 text-center sm:text-left">
-                <p className="text-sm font-bold text-[#111318]">Web3 &amp; Fintech Focus</p>
-                <p className="mt-1 font-mono text-xs text-[#111318]/65">
-                  Technical products made simple
-                </p>
-              </div>
-              <div className="px-6 py-5 text-center sm:text-left">
-                <p className="text-sm font-bold text-[#111318]">Strictly Human Copy</p>
-                <p className="mt-1 font-mono text-xs text-[#111318]/65">
-                  AI for production speed, never generic text
-                </p>
-              </div>
+            <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {COLD_TRAFFIC_STEPS.map((item, idx) => (
+                <motion.article
+                  key={item.number}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.32, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                  className="glossy-card group relative flex flex-col overflow-hidden rounded-[28px] p-6 sm:p-7"
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${item.glowClass}`}
+                  />
+                  <div className="relative flex flex-1 flex-col">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex h-11 min-w-11 items-center justify-center rounded-2xl border-[1.5px] border-[#111318] px-3 font-mono text-sm font-bold tabular-nums ${item.badgeClass}`}
+                      >
+                        {item.number}
+                      </span>
+                      <span className="font-mono text-[11px] font-semibold text-[#111318]/55">
+                        {item.kicker}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 font-serif text-[1.7rem] leading-tight tracking-tight text-[#111318]">
+                      {item.title}
+                    </h3>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#111318]/75 sm:text-[15px]">
+                      {item.copy}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
             </div>
           </section>
 
@@ -595,7 +668,7 @@ export default function App() {
                 What I Do
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#111318]/70 sm:text-lg">
-                End-to-end narrative and visual production — from the hook to the final render.
+                End-to-end narrative and visual production, from the hook to the final render.
               </p>
             </div>
 
@@ -925,12 +998,12 @@ export default function App() {
                     Behind the work
                   </h2>
                   <p className="mt-3.5 text-sm leading-relaxed text-[#111318]/78 sm:text-base">
-                    Most teams split their story across a strategist, a writer, and a video editor
-                    — and lose the punch in the handoff. I handle the full creative arc myself:
-                    finding the sharpest angle, writing every word by hand, and animating the final
-                    ad or explainer. Whether it’s a privacy protocol, a prediction market, or a
-                    consumer fintech app, my goal is the same — make people understand it fast and
-                    care enough to act.
+                    Most teams split their story across a strategist, a writer, and a video editor,
+                    losing the punch in the handoff. I handle the full creative arc myself: finding
+                    the sharpest angle, writing every word by hand, and animating the final ad or
+                    explainer. Whether it’s a privacy protocol, a prediction market, or a consumer
+                    fintech app, my goal is the same: make people understand it fast and care enough
+                    to act.
                   </p>
 
                   {/* Interactive Resume Spotlight Mini-Card with Peeking Mascot */}
@@ -1028,7 +1101,7 @@ export default function App() {
         {/* ================================================================
             J. OVERSIZED GLOSSY EDITORIAL FOOTER
            ================================================================ */}
-        <footer className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14">
+        <footer id="contact" className="scroll-mt-24 mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pb-14">
           <div className="relative overflow-hidden rounded-[36px] border-[1.5px] border-[#111318] bg-gradient-to-br from-[#2563EB] via-[#1d4ed8] to-[#111a44] px-6 pb-6 pt-12 text-white shadow-[inset_0_2px_0_rgba(255,255,255,0.58),0_28px_60px_-20px_rgba(29,78,216,0.55),0_5px_0_0_#111318] sm:px-10 sm:pt-16 md:px-14">
             {/* Specular gloss highlights */}
             <div
@@ -1062,7 +1135,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#111318] bg-white px-5 py-3 text-xs font-bold text-[#111318] shadow-[inset_0_1.5px_0_#fff,0_10px_24px_-8px_rgba(0,0,0,0.35),0_3px_0_0_#111318] transition-transform duration-200 hover:-translate-y-0.5 sm:text-sm"
                 >
                   <Send className="h-4 w-4 text-[#2563EB]" />
-                  <span>Telegram — @Tongzum_joshua1</span>
+                  <span>Telegram · @Tongzum_joshua1</span>
                 </a>
 
                 {/* X (Twitter) */}
@@ -1073,7 +1146,7 @@ export default function App() {
                   className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-5 py-3 text-xs font-bold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/22 sm:text-sm"
                 >
                   <span className="font-mono text-sm">𝕏</span>
-                  <span>X — @Ox_Joshyy</span>
+                  <span>X · @Ox_Joshyy</span>
                 </a>
 
                 {/* Email + One-Tap Copy */}

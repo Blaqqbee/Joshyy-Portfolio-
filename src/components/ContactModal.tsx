@@ -231,7 +231,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 </a>
               ) : (
                 <a
-                  href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent('Resume Request — Tongzum Joshua (zum.)')}`}
+                  href={`mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent('Resume Request | Tongzum Joshua (zum.)')}`}
                   className="glossy-frosted-btn flex w-full items-center justify-between rounded-2xl px-4 py-3 text-sm font-semibold text-[#111318]"
                 >
                   <span className="flex items-center gap-2.5">

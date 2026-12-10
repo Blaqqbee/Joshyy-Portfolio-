@@ -18,7 +18,9 @@ export type ProjectArtId =
   | 'monica-cash'
   | 'four-sales'
   | 'bitget-wallet'
-  | 'tangem';
+  | 'tangem'
+  | 'cold-video'
+  | 'copy-campaign';
 
 interface ProjectArtworkProps {
   artId: ProjectArtId;
@@ -56,6 +58,8 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = ({
           {artId === 'four-sales' && <FourSalesArtwork />}
           {artId === 'bitget-wallet' && <BitgetWalletArtwork />}
           {artId === 'tangem' && <TangemArtwork />}
+          {artId === 'cold-video' && <ColdVideoArtwork />}
+          {artId === 'copy-campaign' && <CopyCampaignArtwork />}
         </div>
       )}
 
@@ -469,6 +473,83 @@ function TangemArtwork() {
           <span className="mt-2.5 rounded-full border border-[#FF6B2C]/40 bg-[#FF6B2C]/15 px-2.5 py-0.5 font-mono text-[9px] font-semibold text-[#ffb394] backdrop-blur-md">
             TAP &amp; SIGN
           </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 8. Cold Traffic Video / Motion: Glossy kinetic storyboard & motion timeline frame */
+function ColdVideoArtwork() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_20%_22%,#1d4ed8_0%,#111833_54%,#090c17_100%)] p-5">
+      <div className="absolute -left-8 top-4 h-40 w-40 rounded-full bg-[#FF6B2C]/30 blur-3xl" />
+      <div className="absolute -right-8 bottom-2 h-40 w-40 rounded-full bg-[#38bdf8]/25 blur-3xl" />
+
+      <div className="relative z-10 w-full max-w-[340px] rounded-2xl border border-white/25 bg-white/10 p-4 text-white shadow-[inset_0_1.5px_0_rgba(255,255,255,0.5),0_22px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+        <div className="flex items-center justify-between">
+          <span className="rounded-full border border-[#FF6B2C]/55 bg-[#FF6B2C]/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-orange-100">
+            00:03 HOOK
+          </span>
+          <span className="font-mono text-[10px] text-blue-200/80">60FPS MOTION</span>
+        </div>
+
+        <div className="mt-4 flex items-center gap-3.5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/40 bg-gradient-to-b from-[#ff9666] to-[#FF6B2C] shadow-[inset_0_1.5px_0_rgba(255,255,255,0.7),0_10px_22px_rgba(255,107,44,0.45)]">
+            <Play className="h-5 w-5 fill-white text-white" />
+          </div>
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="h-2.5 w-4/5 rounded-full bg-gradient-to-r from-white/90 to-blue-200/40" />
+            <div className="h-2 w-3/5 rounded-full bg-white/30" />
+          </div>
+        </div>
+
+        {/* Kinetic Timeline Bars */}
+        <div className="mt-4 space-y-1.5">
+          <div className="flex items-center gap-1.5">
+            <div className="h-2 w-1/3 rounded-full bg-[#FF6B2C]" />
+            <div className="h-2 w-1/2 rounded-full bg-[#60A5FA]" />
+            <div className="h-2 flex-1 rounded-full bg-[#A3E635]" />
+          </div>
+          <div className="flex items-center justify-between font-mono text-[9px] text-white/65">
+            <span>PATTERN BREAK</span>
+            <span>VISUAL PROOF</span>
+            <span>CTA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* 9. Copy / Campaign: Glossy editorial conversion script & hook card motif */
+function CopyCampaignArtwork() {
+  return (
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[radial-gradient(circle_at_82%_18%,#ecfccb_0%,#eff4ff_48%,#e5ecff_100%)] p-5">
+      <div className="absolute -left-8 -bottom-8 h-40 w-40 rounded-full bg-[#2563EB]/20 blur-3xl" />
+      <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#A3E635]/35 blur-2xl" />
+
+      <div className="relative z-10 w-full max-w-[350px] rounded-2xl border-[1.5px] border-[#111318]/15 bg-white/88 p-4 shadow-[inset_0_1.5px_0_#fff,0_18px_36px_-14px_rgba(37,99,235,0.25)] backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-[#111318]/10 pb-2.5">
+          <span className="rounded-full border border-[#111318] bg-gradient-to-b from-[#cbf565] to-[#A3E635] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111318] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]">
+            COPY / CAMPAIGN
+          </span>
+          <span className="font-mono text-[10px] font-semibold text-[#2563EB]">CONVERSION ANGLE</span>
+        </div>
+
+        <div className="mt-3.5 space-y-2">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-bold text-[#FF6B2C]">01</span>
+            <span className="text-xs font-bold text-[#111318]">Call out the broken promise</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-bold text-[#2563EB]">02</span>
+            <span className="text-xs font-semibold text-[#111318]/80">Validate what buyers suspected</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[10px] font-bold text-[#65a30d]">03</span>
+            <span className="text-xs font-semibold text-[#111318]/80">Position the obvious answer</span>
+          </div>
         </div>
       </div>
     </div>

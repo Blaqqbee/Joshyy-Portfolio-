@@ -327,7 +327,7 @@ export const ResumeDossierModal: React.FC<ResumeDossierModalProps> = ({
                     </span>
                     <div>
                       <h4 className="text-base font-bold leading-snug text-white">
-                        Best Creator — Multiple Global Campaigns
+                        Best Creator: Multiple Global Campaigns
                       </h4>
                       <p className="mt-1 text-xs leading-relaxed text-white/88 sm:text-sm">
                         Emerged as best creator across several global campaigns for standout
